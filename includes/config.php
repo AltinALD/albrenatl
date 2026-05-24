@@ -4,7 +4,7 @@
  * Update credentials and use in data access layers when moving from demo to production.
  */
 define('DB_HOST', 'localhost');
-define('DB_NAME', 'enval_dealership');
+define('DB_NAME', 'albrental');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 

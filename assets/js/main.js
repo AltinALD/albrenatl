@@ -1,56 +1,59 @@
 const cars = [
     {
-        name: "Mercedes-Benz C-Class AMG",
-        price: "€44,900",
-        mileage: "79,000 km",
+        name: "Volkswagen Golf",
+        price: "€28 / day",
+        category: "Economy",
         fuel: "Petrol",
-        transmission: "Automatic",
-        year: "2019",
-        engine: "2.0L Turbo",
-        location: "Kondovo, Skopje",
-        description: "Sport-focused premium sedan with AMG package, ambient interior lighting, and complete service history.",
-        seller: "EN-VAL Premium Team",
+        transmission: "Manual",
+        year: "2022",
+        seats: "5 seats",
+        location: "Rinas Airport, Tiranë",
+        description: "Efficient and easy to drive — perfect for city trips, coastal drives, and budget-conscious travelers.",
+        provider: "AlbRental Team",
         images: [
-            "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1542362567-07c99373c2e4?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80"
         ]
     },
     {
-        name: "BMW X5 M Package",
-        price: "€58,500",
-        mileage: "92,000 km",
+        name: "Toyota RAV4",
+        price: "€45 / day",
+        category: "SUV",
         fuel: "Diesel",
         transmission: "Automatic",
-        year: "2020",
-        engine: "3.0L",
-        location: "Kondovo, Skopje",
-        description: "Luxury SUV with M package aesthetics, adaptive suspension, and panoramic roof for long-distance comfort.",
-        seller: "EN-VAL Premium Team",
+        year: "2021",
+        seats: "5 seats",
+        location: "Rinas Airport, Tiranë",
+        description: "Spacious SUV for families and mountain routes — automatic gearbox and generous luggage capacity.",
+        provider: "AlbRental Team",
         images: [
-            "https://images.unsplash.com/photo-1523983388277-336a66bf9bcd?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1519641471654-76ce0107-1c4?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=80",
             "https://images.unsplash.com/photo-1517949908118-721daa5f9df8?auto=format&fit=crop&w=1200&q=80"
         ]
     },
     {
-        name: "Audi A6 S-Line",
-        price: "€47,700",
-        mileage: "68,500 km",
+        name: "Mercedes-Benz E-Class",
+        price: "€65 / day",
+        category: "Premium",
         fuel: "Diesel",
         transmission: "Automatic",
-        year: "2021",
-        engine: "2.0 TDI",
-        location: "Kondovo, Skopje",
-        description: "Executive sedan with S-Line package, virtual cockpit, and highly refined premium cabin finish.",
-        seller: "EN-VAL Premium Team",
+        year: "2020",
+        seats: "5 seats",
+        location: "Rinas Airport, Tiranë",
+        description: "Executive comfort for business travel — refined interior, smooth ride, and premium road presence.",
+        provider: "AlbRental Team",
         images: [
-            "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?auto=format&fit=crop&w=1200&q=80",
-            "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1200&q=80"
+            "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=80",
+            "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=1200&q=80"
         ]
     }
 ];
+
+const PHONE_TEL = "+355695650215";
+const PHONE_WA = "355695650215";
 
 window.addEventListener("load", () => {
     const loader = document.getElementById("loader");
@@ -143,24 +146,24 @@ const openModal = (car) => {
                 ${car.images.map((img) => `<img src="${img}" alt="${car.name}" loading="lazy">`).join("")}
             </div>
             <div class="modal-specs">
-                <span class="eyebrow">Vehicle Details</span>
+                <span class="eyebrow">Rental Details</span>
                 <h3>${car.name}</h3>
                 <p class="modal-price">${car.price}</p>
                 <p>${car.description}</p>
                 <table>
-                    ${createSpecRow("Mileage", car.mileage)}
+                    ${createSpecRow("Category", car.category)}
                     ${createSpecRow("Fuel Type", car.fuel)}
                     ${createSpecRow("Transmission", car.transmission)}
                     ${createSpecRow("Year", car.year)}
-                    ${createSpecRow("Engine", car.engine)}
-                    ${createSpecRow("Location", car.location)}
-                    ${createSpecRow("Seller", car.seller)}
+                    ${createSpecRow("Seats", car.seats)}
+                    ${createSpecRow("Pickup", car.location)}
+                    ${createSpecRow("Provider", car.provider)}
                 </table>
-                <p><strong>Financing:</strong> Flexible financing assistance available (placeholder for future backend options).</p>
+                <p><strong>Included:</strong> Airport pickup at Rinas (TIA), insurance options available, weekly discounts on request.</p>
                 <div class="modal-actions">
-                    <a class="btn btn-primary" href="tel:+38972600887">Call Seller</a>
-                    <a class="btn btn-ghost" href="https://wa.me/38972600887" target="_blank" rel="noopener">WhatsApp</a>
-                    <a class="btn btn-ghost" href="https://www.instagram.com/autoenval/" target="_blank" rel="noopener">Instagram</a>
+                    <a class="btn btn-primary" href="tel:${PHONE_TEL}">Call Now</a>
+                    <a class="btn btn-ghost" href="https://wa.me/${PHONE_WA}" target="_blank" rel="noopener">WhatsApp</a>
+                    <a class="btn btn-ghost" href="#contact">Request Booking</a>
                 </div>
             </div>
         </div>
